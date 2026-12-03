@@ -2,7 +2,7 @@
  * @file
  * @author Ceyhun Şen
  *
- * @brief Timer module, main functionalities.
+ * @brief Timer0 module, main functionalities.
  * */
 
 // SPDX-FileCopyrightText: 2026 Ceyhun Şen <ceyhuusen@gmail.com>
