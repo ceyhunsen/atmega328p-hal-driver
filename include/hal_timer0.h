@@ -108,3 +108,5 @@ enum hal_result_timer0
 hal_timer0_set_interrupt(enum hal_timer0_interrupt interrupt, uint8_t mode);
 enum hal_result_timer0
 hal_timer0_clear_interrupt(enum hal_timer0_interrupt interrupt);
+
+enum hal_result_timer0 hal_timer0_set_frequency(uint16_t frequency);

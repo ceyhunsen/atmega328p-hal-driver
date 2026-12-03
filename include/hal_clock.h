@@ -69,5 +69,6 @@ enum hal_clock_prescaler_division_rates {
 enum hal_clock_prescaler_division_rates hal_clock_get_clock_prescaler();
 enum hal_result_clock hal_clock_change_clock_prescaler(
     enum hal_clock_prescaler_division_rates divisor);
+uint32_t hal_clock_get_clock_frequency();
 
 #endif // __HAL_CLOCK_H

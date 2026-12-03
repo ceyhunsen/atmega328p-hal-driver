@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 cmake_minimum_required(VERSION 3.11)
-project(atmega328p_hal_driver VERSION 0.5.4 LANGUAGES C)
+project(atmega328p_hal_driver VERSION 0.5.5 LANGUAGES C)
 
 add_library(
   atmega328p_hal_driver
@@ -12,6 +12,7 @@ add_library(
   src/hal_system.c
   src/hal_io.c
   src/hal_timer0.c
+  src/hal_timer0_extra.c
 )
 target_include_directories(atmega328p_hal_driver PUBLIC include)
 target_compile_definitions(atmega328p_hal_driver PUBLIC __AVR_ATmega328P__)
