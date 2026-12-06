@@ -193,8 +193,14 @@ void test_change_and_read_clock_prescaler() {
 void test_hal_clock_get_clock_frequency() {
     uint16_t freq;
 
+    // Without CKDIV8 fuse is programmed, default divisor would be 1.
     freq = hal_clock_get_clock_frequency();
-    TEST_ASSERT_EQUAL(1000000, freq);
+    TEST_ASSERT_EQUAL(8000, freq);
+
+    // When CKDIV8 fuse is programmed, default divisor would be 8.
+    hal_clock_change_clock_prescaler(hal_clock_prescaler_8);
+    freq = hal_clock_get_clock_frequency();
+    TEST_ASSERT_EQUAL(2000, freq);
 }
 
 int main() {

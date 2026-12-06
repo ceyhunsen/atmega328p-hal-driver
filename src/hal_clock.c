@@ -11,10 +11,11 @@
 #include "hal_clock.h"
 
 #include <avr/io.h>
+#include <avr/power.h>
 #include <avr/sfr_defs.h>
 
 /// Default RC oscillator frequency
-#define RC_OSCILLATOR_FREQ_KHZ 8000
+#define INTERNAL_RC_OSCILLATOR_FREQ_KHZ 8000
 
 /**
  * @brief Returns current oscillator calibration value.
@@ -46,7 +47,7 @@ void hal_clock_write_oscillator_calibration_value(
  * @return Current prescaler value in #hal_clock_prescaler_division_rates type.
  */
 enum hal_clock_prescaler_division_rates hal_clock_get_clock_prescaler() {
-    return (enum hal_clock_prescaler_division_rates)CLKPR;
+    return (enum hal_clock_prescaler_division_rates)clock_prescale_get();
 }
 
 /**
@@ -72,13 +73,13 @@ enum hal_result_clock hal_clock_change_clock_prescaler(
 /**
  * @brief Returns system clock frequency in kHz.
  */
-uint32_t hal_clock_get_clock_frequency() {
-    uint32_t ret;
+uint16_t hal_clock_get_clock_frequency() {
+    uint16_t ret;
     enum hal_clock_prescaler_division_rates divisor;
 
     divisor = hal_clock_get_clock_prescaler();
 
-    ret = RC_OSCILLATOR_FREQ_KHZ / (divisor + 1);
+    ret = INTERNAL_RC_OSCILLATOR_FREQ_KHZ / (divisor + 1);
 
     return ret;
 }
