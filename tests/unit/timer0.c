@@ -7,6 +7,7 @@
 // SPDX-FileCopyrightText: 2026 Ceyhun Şen <ceyhuusen@gmail.com>
 // SPDX-License-Identifier: MIT
 
+#include "hal_clock.h"
 #include "hal_internals.h"
 #include "hal_timer0.h"
 
@@ -319,6 +320,41 @@ void test_clear_interrupt() {
     TEST_ASSERT_EQUAL(TIFR0, 0b111);
 }
 
+//! Resets CLKPR register if prescaler is initialized.
+//! TODO: Make this common fn
+void *reset_clkpr() {
+    while (1) {
+        loop_until_bit_is_set(CLKPR, 7);
+
+        // Check if other bits are 0 while enable bit is 1.
+        int i, is_set = 0;
+        for (i = 0; i < 7; i++) {
+            if (bit_is_set(CLKPR, i)) {
+                is_set = i + 1;
+            }
+        }
+        if (is_set) {
+            continue;
+        }
+
+        CLKPR = 0;
+    }
+
+    return NULL;
+}
+void test_set_frequency() {
+    uint16_t frequencies[3] = {32, 16, 7};
+
+    spawn_watcher_thread(reset_clkpr);
+
+    for (uint16_t i = 0; i < 3; i++) {
+        TEST_ASSERT_EQUAL(hal_result_timer0_ok,
+                          hal_timer0_set_frequency(frequencies[i]));
+        TEST_ASSERT_EQUAL((enum hal_clock_prescaler_division_rates)i,
+                          hal_clock_get_clock_prescaler());
+    }
+}
+
 int main() {
     RUN_TEST(basic_set_and_get_timer0_counter);
     RUN_TEST(set_operation_mode);
@@ -331,6 +367,7 @@ int main() {
     RUN_TEST(test_set_top);
     RUN_TEST(test_set_interrupt);
     RUN_TEST(test_clear_interrupt);
+    RUN_TEST(test_set_frequency);
 
     return UnityEnd();
 }
