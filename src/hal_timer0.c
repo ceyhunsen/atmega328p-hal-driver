@@ -307,6 +307,19 @@ hal_timer0_set_clock_source(enum hal_timer0_clock_source source) {
 }
 
 /**
+ * @brief Get timer0's clock source
+ *
+ * @return Returns timer0's clock source determined from the register
+ */
+enum hal_timer0_clock_source hal_timer0_get_clock_source() {
+    enum hal_timer0_clock_source source;
+
+    source = TCCR0B & (BIT(CS02) | BIT(CS01) | BIT(CS00));
+
+    return source;
+}
+
+/**
  * @brief Sets specified interrupt enabled or disabled
  *
  * @param interrupt Interrupt to clear

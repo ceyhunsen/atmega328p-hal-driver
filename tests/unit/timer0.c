@@ -218,14 +218,24 @@ void test_set_clock_source_invalid() {
          source++) {
         TEST_ASSERT_EQUAL(hal_timer0_set_clock_source(source),
                           hal_result_timer0_ok);
+        TEST_ASSERT_EQUAL(source, hal_timer0_get_clock_source());
     }
 
     source = hal_timer0_stop - 1;
     TEST_ASSERT_EQUAL(hal_timer0_set_clock_source(source),
                       hal_result_timer0_invalid_clock_source);
+    // Trying to set clock source to an invalid val will not modify clock
+    // source.
+    TEST_ASSERT_EQUAL(hal_timer0_external_rising_edge,
+                      hal_timer0_get_clock_source());
+
     source = hal_timer0_external_rising_edge + 1;
     TEST_ASSERT_EQUAL(hal_timer0_set_clock_source(source),
                       hal_result_timer0_invalid_clock_source);
+    // Trying to set clock source to an invalid val will not modify clock
+    // source.
+    TEST_ASSERT_EQUAL(hal_timer0_external_rising_edge,
+                      hal_timer0_get_clock_source());
 }
 
 void test_set_clock_source() {
