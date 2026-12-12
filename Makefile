@@ -11,7 +11,7 @@ test:
 	mkdir -p build
 	cd build && cmake -D BUILD_TESTING=1 ..
 	cd build && cmake --build .
-	cd build && make test
+	cd build && ARGS="--rerun-failed --output-on-failure" make test
 
 clean:
 	rm -rf build

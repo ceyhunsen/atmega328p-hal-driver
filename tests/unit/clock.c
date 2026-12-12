@@ -190,11 +190,25 @@ void test_change_and_read_clock_prescaler() {
     TEST_ASSERT_EQUAL(hal_clock_get_clock_prescaler(), hal_clock_prescaler_256);
 }
 
+void test_hal_clock_get_clock_frequency() {
+    uint16_t freq;
+
+    // Without CKDIV8 fuse is programmed, default divisor would be 1.
+    freq = hal_clock_get_clock_frequency();
+    TEST_ASSERT_EQUAL(8000, freq);
+
+    // When CKDIV8 fuse is programmed, default divisor would be 8.
+    hal_clock_change_clock_prescaler(hal_clock_prescaler_8);
+    freq = hal_clock_get_clock_frequency();
+    TEST_ASSERT_EQUAL(2000, freq);
+}
+
 int main() {
     RUN_TEST(test_read_and_parse_osccal);
     RUN_TEST(test_calibration_struct_size);
     RUN_TEST(test_write_and_read_osccal);
     RUN_TEST(test_change_and_read_clock_prescaler);
+    RUN_TEST(test_hal_clock_get_clock_frequency);
 
     return UnityEnd();
 }

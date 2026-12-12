@@ -2,7 +2,7 @@
  * @file
  * @author Ceyhun Şen
  *
- * @brief Timer module, main functionalities.
+ * @brief Timer0 module, main functionalities.
  * */
 
 // SPDX-FileCopyrightText: 2026 Ceyhun Şen <ceyhuusen@gmail.com>
@@ -304,6 +304,19 @@ hal_timer0_set_clock_source(enum hal_timer0_clock_source source) {
     TCCR0B = reg;
 
     return hal_result_timer0_ok;
+}
+
+/**
+ * @brief Get timer0's clock source
+ *
+ * @return Returns timer0's clock source determined from the register
+ */
+enum hal_timer0_clock_source hal_timer0_get_clock_source() {
+    enum hal_timer0_clock_source source;
+
+    source = TCCR0B & (BIT(CS02) | BIT(CS01) | BIT(CS00));
+
+    return source;
 }
 
 /**
